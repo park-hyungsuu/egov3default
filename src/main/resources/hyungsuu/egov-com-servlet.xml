@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:mvc="http://www.springframework.org/schema/mvc"
+    xmlns:p="http://www.springframework.org/schema/p"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.0.xsd
+        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.0.xsd
+        http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-4.0.xsd">
+
+	<context:component-scan base-package="com.hyungsuu">
+		<context:include-filter type="annotation" expression="org.springframework.stereotype.Controller"/>
+		<context:exclude-filter type="annotation" expression="org.springframework.stereotype.Service"/>
+		<context:exclude-filter type="annotation" expression="org.springframework.stereotype.Repository"/>
+	</context:component-scan>
+	
+	<mvc:annotation-driven>
+	       <!-- messageConvertert -->
+	       <mvc:message-converters>
+	             <bean class="org.springframework.http.converter.StringHttpMessageConverter">
+                      <property name="supportedMediaTypes">
+                              <list>
+	                              <value>text/html;charset=UTF-8</value>
+	                              <value>application/json;charset=UTF-8</value>
+                              </list>
+                      </property>
+	             </bean>
+	             <bean class="org.springframework.http.converter.json.MappingJackson2HttpMessageConverter">
+						<property name="supportedMediaTypes">
+								<list>
+									<value>text/html;charset=UTF-8</value>
+		                            <value>application/json;charset=UTF-8</value>
+		                       </list>
+		                </property>
+	                </bean>
+	       </mvc:message-converters>
+	
+	</mvc:annotation-driven>
+	<context:property-placeholder location="classpath:/hyungsuu/egovProps/globals.properties" />
+
+	<mvc:interceptors>
+         <mvc:interceptor>
+            <mvc:mapping path="/api/**"/> 
+            <mvc:exclude-mapping path="/api/token/**"/>
+            <mvc:exclude-mapping path="/api/unAuth/"/>
+            <bean class="com.hyungsuu.common.interceptor.AuthenticInterceptor" />
+        </mvc:interceptor>
+        
+         <bean id="localeChangeInterceptor" class="org.springframework.web.servlet.i18n.LocaleChangeInterceptor">
+    		<property name="paramName" value="lang" />
+    	</bean>
+    </mvc:interceptors>
+
+	<!-- For Pagination Tag -->
+	<!--  Paging Not used -->
+	<!-- 
+	<bean id="imageRenderer" class="ecid.cmm.ImagePaginationRenderer"/>
+
+	<bean id="paginationManager" class="egovframework.rte.ptl.mvc.tags.ui.pagination.DefaultPaginationManager">
+		<property name="rendererType">
+			<map>
+				<entry key="image" value-ref="imageRenderer"/>
+			</map>
+		</property>
+	</bean>
+ -->
+<!-- 
+    <bean class="org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter">
+        <property name="webBindingInitializer">
+            <bean class="ecid.cmm.web.EgovBindingInitializer"/>
+        </property>
+    </bean>
+     -->
+    <!-- setting Locale Locale Interceptor 설정하기  -->
+    <!--  Locale Not used -->
+    <!-- 
+    <bean id="localeChangeInterceptor" class="org.springframework.web.servlet.i18n.LocaleChangeInterceptor"
+        p:paramName="lang" />
+
+    <bean id="localeResolver" class="org.springframework.web.servlet.i18n.SessionLocaleResolver" />
+
+    <bean class="org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping">
+        <property name="interceptors">
+            <list>
+                <ref bean="localeChangeInterceptor"/>
+            </list>
+        </property>
+    </bean -->
+    
+
+	<!--bean class="org.springframework.web.servlet.handler.SimpleMappingExceptionResolver">
+		<property name="defaultErrorView" value="/error"/>
+		<property name="exceptionMappings">
+			<props>
+				<prop key="org.springframework.dao.DataAccessException">error</prop>
+				<prop key="org.springframework.transaction.TransactionException">error</prop>
+				<prop key="egovframework.rte.fdl.cmmn.exception.EgovBizException">error</prop>
+				<prop key="org.springframework.web.HttpSessionRequiredException">login/Login</prop>
+				<prop key="ecid.cmm.exception.EgovXssException">error/EgovXssException</prop>
+			</props>
+		</property>
+	</bean-->
+
+	<!-- for JFile -->
+	<!-- 
+	<bean class="org.springframework.web.servlet.view.BeanNameViewResolver" p:order="0"/>
+
+	<bean class="org.springframework.web.servlet.view.UrlBasedViewResolver" p:order="1"
+		  p:viewClass="org.springframework.web.servlet.view.JstlView"
+		  p:prefix="/WEB-INF/jsp/" p:suffix=".jsp"/>
+		  
+	<bean id="jsonView" class="org.springframework.web.servlet.view.json.MappingJackson2JsonView">
+		<property name="contentType" value="text/html;charset=UTF-8"/>
+	</bean>
+	 -->
+</beans>

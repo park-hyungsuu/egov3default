@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.0.xsd">
+
+
+	<bean name="propertiesService" class="egovframework.rte.fdl.property.impl.EgovPropertyServiceImpl" destroy-method="destroy">
+		<property name="properties">
+			<map>
+			<!--
+				<entry key="pgngSize" value="20"/>            디폴트 목록 페이징 사이즈
+				<entry key="pinNoAllowedSec" value="300"/>    핀번호 유효시간(초)
+				<entry key="disusePostponeDays" value="0"/>  전자문서지갑 주소 실제 폐기 유예기간
+
+				<entry key="fileMaxSizeIssue" value="1048576"/>  발급 파일 최대 크기 : 1024 * 1024 : 1MB
+				<entry key="fileMaxSizeAttach" value="1048576"/>  첨부 파일 최대 크기 : 1024 * 1024 : 1MB
+				<entry key="maxValidityTerm" value="365"/>  문서 최대 유효기간 : 365 일
+			 -->
+ 			</map>
+
+		</property>
+	</bean>
+
+	<bean name="requestMappingService" class="egovframework.rte.fdl.property.impl.EgovPropertyServiceImpl" destroy-method="destroy">
+		<property name="properties">
+			<map>
+	  			<entry key="nm" value="NAME"/>
+	  			<entry key="birthDe" value="BRTHDY"/>
+
+	  			<entry key="ceoNm" value="CEO_NM"/>
+
+	  		</map>
+
+		</property>
+	</bean>
+
+
+</beans>
